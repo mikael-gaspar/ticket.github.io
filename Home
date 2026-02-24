@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seu Ticket Surpresa ✨</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#101a30;
+      --text:#eaf0ff;
+      --muted:#b9c3dd;
+      --accent:#ffd36a;
+      --line:rgba(255,255,255,.12);
+      --ok:#7CFFB2;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(255,211,106,.18), transparent 60%),
+                  radial-gradient(900px 600px at 80% 90%, rgba(124,255,178,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      padding:24px;
+    }
+    .wrap{width:min(720px,100%);}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), transparent 40%), var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    header{
+      padding:22px 22px 14px;
+      border-bottom:1px dashed rgba(255,255,255,.18);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      background: radial-gradient(circle at 30% 30%, #ffe9b1, #ffd36a 55%, #b98a2b);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.25);
+    }
+    .brand h1{margin:0; font-size:16px; letter-spacing:.3px}
+    .brand p{margin:2px 0 0; color:var(--muted); font-size:12px}
+    .pill{
+      border:1px solid rgba(255,211,106,.35);
+      color:var(--accent);
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:12px;
+      white-space:nowrap;
+      background: rgba(255,211,106,.08);
+    }
+    .content{padding:20px 22px 22px}
+    .hero{
+      display:grid;
+      gap:10px;
+      margin-bottom:16px;
+    }
+    .hero h2{margin:0; font-size:20px}
+    .hero p{margin:0; color:var(--muted); line-height:1.5}
+    .ticket{
+      margin-top:18px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background: rgba(0,0,0,.18);
+      overflow:hidden;
+      position:relative;
+    }
+    .ticket:before, .ticket:after{
+      content:"";
+      position:absolute;
+      top:50%;
+      width:18px; height:18px;
+      border-radius:50%;
+      background: var(--bg);
+      border:1px solid var(--line);
+      transform:translateY(-50%);
+    }
+    .ticket:before{left:-10px}
+    .ticket:after{right:-10px}
+    .ticketTop{
+      padding:16px 16px 12px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .ticketTop .left strong{display:block; font-size:14px}
+    .ticketTop .left span{display:block; margin-top:4px; color:var(--muted); font-size:12px}
+    .code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size:12px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px dashed rgba(255,255,255,.22);
+      background: rgba(255,255,255,.06);
+      white-space:nowrap;
+    }
+    .divider{
+      border-top:1px dashed rgba(255,255,255,.18);
+    }
+    .ticketBody{
+      padding:14px 16px 16px;
+      display:grid;
+      gap:10px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .box{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 12px;
+      background: rgba(255,255,255,.04);
+    }
+    .box small{display:block; color:var(--muted); font-size:11px; margin-bottom:4px}
+    .box b{font-size:13px}
+    .actions{
+      margin-top:16px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+    }
+    button{
+      cursor:pointer;
+      border:0;
+      border-radius:14px;
+      padding:12px 14px;
+      font-weight:650;
+      background: linear-gradient(180deg, #ffe29a, #ffd36a);
+      color:#2a1c00;
+      box-shadow: 0 10px 25px rgba(255,211,106,.25);
+    }
+    button:active{transform: translateY(1px)}
+    .ghost{
+      background: transparent;
+      border:1px solid var(--line);
+      color:var(--text);
+      box-shadow:none;
+      font-weight:600;
+    }
+    .reveal{
+      margin-top:14px;
+      display:none;
+      border:1px solid rgba(124,255,178,.28);
+      background: rgba(124,255,178,.08);
+      border-radius:16px;
+      padding:14px 14px;
+    }
+    .reveal strong{color: var(--ok)}
+    footer{
+      padding:14px 22px 18px;
+      color:rgba(255,255,255,.55);
+      font-size:12px;
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    canvas{position:fixed; inset:0; pointer-events:none; z-index:50;}
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Ticket Surpresa</h1>
+            <p>Abra para ver seu vale presente 🎁</p>
+          </div>
+        </div>
+        <div class="pill">Válido até <span id="validadeTop">30/06/2026</span></div>
+      </header>
+
+      <div class="content">
+        <div class="hero">
+          <h2>Oi, <span id="nome">[Nome da amiga]</span> ✨</h2>
+          <p id="msg">
+            Eu preparei um presente pra você relaxar e se cuidar. Quando estiver pronta, clique abaixo para abrir seu ticket.
+          </p>
+        </div>
+
+        <div class="ticket" role="region" aria-label="Ticket do vale presente">
+          <div class="ticketTop">
+            <div class="left">
+              <strong>Buddha Spa — Vale Presente</strong>
+              <span>Apresente este ticket na unidade ou ao agendar.</span>
+            </div>
+            <div class="code" id="codigo">COD-XXXX-XXXX</div>
+          </div>
+          <div class="divider"></div>
+          <div class="ticketBody">
+            <div class="grid">
+              <div class="box">
+                <small>Presente</small>
+                <b id="presente">Massagem Relaxante (60 min)</b>
+              </div>
+              <div class="box">
+                <small>Valor</small>
+                <b id="valor">R$ 250,00</b>
+              </div>
+              <div class="box">
+                <small>De</small>
+                <b id="de">[Seu nome]</b>
+              </div>
+              <div class="box">
+                <small>Validade</small>
+                <b id="validade">30/06/2026</b>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="abrir">Abrir meu presente 🎉</button>
+              <button class="ghost" id="copiar">Copiar código</button>
+            </div>
+
+            <div class="reveal" id="reveal">
+              <div><strong>Surpresa revelada!</strong> 🧘‍♀️</div>
+              <div style="margin-top:6px;color:var(--muted);line-height:1.5">
+                Para usar: agende no Buddha Spa e informe o código do vale. Se quiser, eu vou com você ou te levo lá 💛
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        Dica: salve esta página nos favoritos para não perder o ticket.
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // ======= PERSONALIZE AQUI =======
+    const dados = {
+      nome: "Ana",
+      mensagem: "Eu preparei um presente pra você relaxar e se cuidar. Quando estiver pronta, clique abaixo para abrir seu ticket.",
+      presente: "Spa Day (massagem + escalda-pés)",
+      valor: "R$ 300,00",
+      de: "Mikael",
+      validade: "30/06/2026",
+      codigo: "BUDDHA-ANA-2026"
+    };
+
+    // ======= INJETA DADOS =======
+    document.getElementById("nome").textContent = dados.nome;
+    document.getElementById("msg").textContent = dados.mensagem;
+    document.getElementById("presente").textContent = dados.presente;
+    document.getElementById("valor").textContent = dados.valor;
+    document.getElementById("de").textContent = dados.de;
+    document.getElementById("validade").textContent = dados.validade;
+    document.getElementById("validadeTop").textContent = dados.validade;
+    document.getElementById("codigo").textContent = dados.codigo;
+
+    // ======= AÇÕES =======
+    const reveal = document.getElementById("reveal");
+    document.getElementById("abrir").addEventListener("click", () => {
+      reveal.style.display = "block";
+      fireConfetti();
+    });
+
+    document.getElementById("copiar").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(dados.codigo);
+        alert("Código copiado!");
+      }catch(e){
+        prompt("Copie o código:", dados.codigo);
+      }
+    });
+
+    // ======= CONFETTI (simples) =======
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let W, H, parts = [];
+    function resize(){
+      W = canvas.width = window.innerWidth * devicePixelRatio;
+      H = canvas.height = window.innerHeight * devicePixelRatio;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function fireConfetti(){
+      parts = Array.from({length: 160}).map(() => ({
+        x: Math.random()*W,
+        y: -Math.random()*H*0.2,
+        r: (6 + Math.random()*10) * devicePixelRatio,
+        vx: (-3 + Math.random()*6) * devicePixelRatio,
+        vy: (3 + Math.random()*7) * devicePixelRatio,
+        a: Math.random()*Math.PI*2,
+        va: (-0.2 + Math.random()*0.4)
+      }));
+      const t0 = performance.now();
+      function frame(t){
+        ctx.clearRect(0,0,W,H);
+        parts.forEach(p=>{
+          p.x += p.vx;
+          p.y += p.vy;
+          p.a += p.va;
+          // sem cores definidas: usa strokeStyle alternando pela posição
+          ctx.save();
+          ctx.translate(p.x,p.y);
+          ctx.rotate(p.a);
+          ctx.globalAlpha = 0.9;
+          ctx.lineWidth = 2*devicePixelRatio;
+          ctx.strokeStyle = `hsl(${(p.x/W)*360}, 90%, 65%)`;
+          ctx.strokeRect(-p.r/2, -p.r/2, p.r, p.r);
+          ctx.restore();
+        });
+        parts = parts.filter(p => p.y < H + 40*devicePixelRatio);
+        if (t - t0 < 1800 && parts.length) requestAnimationFrame(frame);
+        else ctx.clearRect(0,0,W,H);
+      }
+      requestAnimationFrame(frame);
+    }
+  </script>
+</body>
+</html>
